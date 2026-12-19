@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Lacătul patinoarului</title>
+<meta name="claude:search" content="Escape room de matematică pentru clasa a IV-a, cu patru echipe pe același ecran. Fiecare echipă rezolvă patru sarcini de iarnă (patina, căciula, fularul, omul de zăpadă) cu numere diferite, formează un număr din cele patru cifre, îi adună cifrele și rotește discurile lacătului, cu un tablou puzzle, o pistă de patinaj animată și un clasament după timp. Are indicii, greșeli explicate, sunete, fulgi de nea, diplomă și panou pentru învățător.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#1f5c4d;--gold:#c8921a;--bg:#f3efe3;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a64;--ok:#2e7d4f;--bad:#b3402f;--line:#d9d2bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#6fc2a8;--gold:#e3b04b;--bg:#14211d;--card:#1c2e28;--ink:#eee8d8;--mut:#a5b5ad;--ok:#6fd49a;--bad:#ff8c78;--line:#34493f}}
+:root[data-theme="dark"]{--g:#6fc2a8;--gold:#e3b04b;--bg:#14211d;--card:#1c2e28;--ink:#eee8d8;--mut:#a5b5ad;--ok:#6fd49a;--bad:#ff8c78;--line:#34493f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1,h2,h3,.sans,button{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1{color:var(--g);font-size:2rem;margin:.2em 0}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{text-align:center;border:5px solid var(--gold);border-radius:28px;padding:24px 16px}
+.sub{color:var(--g);font-style:italic}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{cursor:pointer;border:2px solid var(--g);background:var(--card);color:var(--g);border-radius:12px;padding:10px 16px;font-size:1rem;font-weight:600}
+button.p{background:var(--g);color:var(--bg)}
+button.sel{background:var(--g);color:var(--bg)}
+button:disabled{opacity:.5;cursor:default}
+input[type=text]{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:1rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+.lock{display:flex;gap:8px;justify-content:center;align-items:flex-end;border:5px solid var(--ink);border-radius:20px;padding:10px;background:var(--card);outline:3px solid var(--gold);outline-offset:-12px;position:relative}
+.slot{width:62px;text-align:center}
+.slot b{display:flex;align-items:center;justify-content:center;height:56px;border:3px solid var(--ink);border-radius:10px;font:700 1.9rem system-ui;color:var(--g)}
+.slot span{font-size:1.4rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:system-ui;font-size:.95rem;color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.opts button{font-size:1.15rem}
+.opts button.bad{border-color:var(--bad);color:var(--bad)}
+.opts button.good{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-family:system-ui;font-size:.95rem}
+.fb.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);border:1.5px solid var(--bad)}
+.fb.hint{background:color-mix(in srgb,var(--gold) 20%,transparent);border:1.5px solid var(--gold)}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);border:1.5px solid var(--ok)}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--g);color:var(--bg);align-items:center;justify-content:center;font:700 .95rem system-ui;margin-right:8px}
+.q{font-size:1.1rem}
+.circ{display:inline-block;width:18px;height:18px;border:2px solid var(--g);border-radius:50%;vertical-align:middle;margin-left:4px}
+.circ.used{background:var(--gold)}
+.t{width:100%;border-collapse:collapse;font-family:system-ui;font-size:.9rem}
+.t td,.t th{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+@keyframes up{to{transform:translateY(-22px) rotate(-8deg)}}
+.open .sh{animation:up .8s forwards}
+.sh{width:90px;height:50px;border:8px solid var(--ink);border-bottom:0;border-radius:45px 45px 0 0;margin:0 auto -4px}
+.hidden{display:none}
+html:root[lang]{--g:#24654e;--gold:#c9962c;--bg:#0e2c4a;--card:#f8eed1;--ink:#1e3534;--mut:#5a6b66;--ok:#24754e;--bad:#a83242;--line:#d8bc78}
+html,body{min-height:100%}
+body{color:#fff;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#5495ab 0,#1d496b 42%,#06162b 100%) fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#d9f4ff 1.2px,transparent 1.8px);background-size:79px 79px,127px 127px;background-position:0 0,37px 49px;opacity:.36}
+main{position:relative;z-index:1}
+.card{color:#1e3534;border-color:#d8bc78;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.hero{border-color:#ffdf83;background:linear-gradient(#fff6dc,#f8eed1)}
+.bar{background:rgba(7,24,46,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,223,131,.3);border-radius:0 0 18px 18px;padding:8px 12px}
+.bar .top,.top{color:#d9eff2}
+.lock{background:#f8eed1;outline-color:#c9962c}
+.sh{border-color:#ffdf83}
+button{font-family:"Trebuchet MS",system-ui,sans-serif}
+button.p{background:linear-gradient(#cf4254,#a83242);color:#fff;border-color:#ffdf83;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+button.sel{background:#24654e;color:#fff}
+h1{text-shadow:0 2px 0 rgba(201,150,44,.35);letter-spacing:.5px}
+.hd{position:relative;z-index:2;max-width:760px;margin:10px auto 0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:rgba(7,24,46,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,223,131,.3);border-radius:20px;color:#ffdf83;font:900 .85rem system-ui;letter-spacing:.8px}
+.hd button{padding:6px 10px;font-size:.8rem;background:rgba(255,255,255,.1);color:#fff4ce;border-color:rgba(255,223,131,.5)}
+.hd small{display:block;color:#d9eff2;font-size:.65rem;letter-spacing:1.2px}
+.hero{animation:pop .45s ease both}
+.fb{animation:pop .3s ease both}
+.rink{margin-top:8px;border-radius:14px;background:linear-gradient(#e4f7ff,#9fd3e6);padding:4px 8px;color:#1e3534}
+.lane{position:relative;height:28px;border-bottom:1px dashed rgba(30,53,52,.25)}
+.lane i{position:absolute;top:1px;font-style:normal;transition:left .9s cubic-bezier(.3,1.4,.5,1)}
+.say{margin-top:8px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff4ce;font:.95rem system-ui}
+.dl{display:block;margin:2px auto;padding:2px 8px;font-size:.8rem;line-height:1.2}
+.slot b.on{background:#ffdf83;box-shadow:0 0 14px #ffdf83}
+.shk{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.gift{font-size:4rem;animation:gb 1s infinite alternate}
+@keyframes gb{to{transform:translateY(-12px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.snow{position:fixed;top:-30px;z-index:20;pointer-events:none;color:#fff;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.dip{margin:12px 0;padding:16px;border:6px double #c9962c;border-radius:14px;background:#fffaf0;text-align:center;font-size:1.05rem}
+.dip .big{font:900 1.5rem system-ui;color:#a83242;letter-spacing:.2em}
+.pz{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:300px;margin:12px auto}
+.pc{aspect-ratio:1;padding:0;border:3px solid #fff;border-radius:6px;background-size:300% 300%;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pc.s{outline:4px solid #cf4254;transform:scale(.93)}
+.thumb{flex:none;width:84px;height:84px;background-size:100% 100%;border-radius:8px;border:2px solid #c9962c}
+</style>
+</head>
+<body>
+<div class="hd"><span>⭐ CATEDRA CU IDEI<small>ESCAPE ROOM DE MATEMATICĂ</small></span><span class="row"><button id="sb" onclick="toggleSnd()">🔊 Sunet</button><button onclick="fs()">⛶ Ecran complet</button></span></div>
+<main id="app"></main>
+<script>
+const NB=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const P=[{a:125,b:28,A:200,B:6,C:25,D:7,n:24,m:48,v:350,x:1200,y:450,z:3000},
+{a:135,b:24,A:300,B:5,C:24,D:9,n:32,m:45,v:280,x:1500,y:600,z:4000},
+{a:145,b:22,A:150,B:4,C:18,D:6,n:26,m:35,v:190,x:800,y:250,z:3000},
+{a:115,b:26,A:250,B:7,C:15,D:8,n:18,m:55,v:240,x:1400,y:700,z:3500}];
+const CD=[[2,3,0,2],[3,1,4,1],[1,2,0,2],[4,0,3,1]];
+const TI=[['⛸️','Patina: biletele de iarnă'],['🧢','Căciula: exercițiul de pe etichetă'],['🧣','Fularul: cutiile cu fulare'],['⛄','Omul de zăpadă: numărul gândit']];
+const COL=['🔴','🔵','🟢','🟡'];
+function opts(l,d){l.sort((p,q)=>p[0]-q[0]);const w=[(d+3)%10,(d+5)%10,(d+7)%10];let k=0;return l.map(([v,e])=>[NB(v),e===''?d:w[k++],e])}
+function mk(v){const p=P[v],d=CD[v],u=p.b%10,tn=p.b-u,r=p.C-p.D,pc=p.A-p.B*r,tot=p.n*p.m,w=p.n-p.n%10,nr=p.z+p.y-p.x;
+return [
+{q:`Patinoarul vinde în fiecare zi ${p.a} de bilete. Câte bilete vinde în ${p.b} de zile?`,h:`${p.a} × ${p.b} = ${p.a} × ${u} + ${p.a} × ${tn}.`,s:`${p.a} × ${u} = ${NB(p.a*u)}; ${p.a} × ${tn} = ${NB(p.a*tn)}; ${NB(p.a*u)} + ${NB(p.a*tn)} = ${NB(p.a*p.b)}.`,
+ o:opts([[p.a*p.b,''],[p.a+p.b,'Ați adunat în loc să înmulțiți.'],[p.a*u+p.a*2,`Ați înmulțit cu 2 în loc de ${tn}.`],[p.a*tn,`Ați înmulțit doar cu ${tn}.`]],d[0])},
+{q:`Pe eticheta unei căciuli este scris un exercițiu: ${p.A} – ${p.B} × (${p.C} – ${p.D}). Calculați, respectând ordinea efectuării operațiilor.`,h:'Întâi paranteza, apoi înmulțirea, la final scăderea.',s:`${p.C} – ${p.D} = ${r}; ${p.B} × ${r} = ${p.B*r}; ${p.A} – ${p.B*r} = ${pc}.`,
+ o:opts([[pc,''],[p.A-p.B*p.C-p.D,'Ați lăsat deoparte paranteza.'],[(p.A-p.B)*r,'Ați făcut scăderea înaintea înmulțirii.'],[p.B*r,'V-ați oprit înainte de scădere.']],d[1])},
+{q:`Un atelier a făcut ${p.n} de cutii cu câte ${p.m} de fulare în fiecare. Din toate fularele s-au vândut ${p.v}. Câte fulare au rămas?`,h:`Aflați întâi câte fulare sunt în total: ${p.n} × ${p.m}.`,s:`${p.n} × ${p.m} = ${NB(tot)}; ${NB(tot)} – ${p.v} = ${NB(tot-p.v)}.`,
+ o:opts([[tot-p.v,''],[tot,'V-ați oprit după primul pas.'],[tot+p.v,'Ați adunat în loc să scădeți.'],[p.m*w-p.v,`Ați înmulțit doar cu zecile (${p.m} × ${w}) și apoi ați scăzut.`]],d[2])},
+{q:`Omul de zăpadă s-a gândit la un număr. A adunat ${NB(p.x)}, apoi a scăzut ${p.y} și a obținut ${NB(p.z)}. La ce număr s-a gândit? Folosiți metoda mersului invers.`,h:`Mergeți înapoi: adunați ${p.y}, apoi scădeți ${NB(p.x)}.`,s:`${NB(p.z)} + ${p.y} = ${NB(p.z+p.y)}; ${NB(p.z+p.y)} – ${NB(p.x)} = ${NB(nr)}. Proba: ${NB(nr)} + ${NB(p.x)} – ${p.y} = ${NB(p.z)}.`,
+ o:opts([[nr,''],[p.z-p.y+p.x,'Ați făcut operațiile directe, nu pe cele inverse.'],[p.z-p.x-p.y,'Ați scăzut ambele numere.'],[p.z+p.x+p.y,'Ați adunat ambele numere.']],d[3])}
+].map((t,i)=>({...t,d:d[i]}))}
+const TK=[0,1,2,3].map(mk);
+const F=k=>CD[k].reduce((a,b)=>a+b,0);
+const CODE=[0,1,2,3].map(F).join('');
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let S={view:'home',names:['Fulgii','Pinguinii','Ghețarii','Steluțele'],at:0,sec:0,open:false,teacher:false,T:[],dial:[0,0,0,0],shake:0,say:'Gașca din penar vă urează spor la calcule! ✏️'},tm=null;
+const nm=k=>S.names[k].trim()||'Echipa '+(k+1);
+function start(){sfx('click');S.view='game';S.at=0;S.sec=0;S.open=false;S.dial=[0,0,0,0];S.T=[0,1,2,3].map(()=>({done:[null,null,null,null],fb:[null,null,null,null],hint:[0,0,0,0],used:0,sum:false,sfb:'',pz:shuf(),sel:null,pzDone:false,t:null}));clearInterval(tm);tm=setInterval(()=>{S.sec++;const e=document.getElementById('clk');if(e)e.textContent='⏱️ '+fmt(S.sec)},1000);render()}
+function pick(k,i,j){const T=S.T[k];if(T.done[i]!==null)return;const o=TK[k][i].o[j],ev=window.event;if(o[2]===''){T.done[i]=j;T.fb[i]=null;S.say=SAY_OK[(i+j)%4];sfx('ok');if(ev)burst(ev.clientX,ev.clientY)}else{T.fb[i]={j,m:o[2]};S.say='Nu-i nimic! Ștergeți și încercați din nou. 🧽';sfx('bad')}render();if(o[2]!=='')document.querySelectorAll('.tk')[i]?.classList.add('shk')}
+function hint(k,i){const T=S.T[k];if(!T.hint[i]){if(T.used>=2)return;T.hint[i]=1;T.used++;S.say='Citiți indiciul și calculați încă o dată! 🖍️';sfx('click')}render()}
+function sumPick(k,g){const T=S.T[k],ev=window.event;if(g===F(k)){T.sum=true;T.t=S.sec;T.sfb='';S.say='Cifra echipei a intrat în lacăt! 🔑';sfx('ok');if(ev)burst(ev.clientX,ev.clientY)}else{T.sfb='Nu este suma corectă. Adunați din nou cele patru cifre ale numărului.';sfx('bad')}render()}
+const SVG=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#06162b'/><stop offset='1' stop-color='#3b7fa0'/></linearGradient></defs><rect width='300' height='300' fill='url(#s)'/><circle cx='235' cy='52' r='24' fill='#fff4ce'/><g fill='#fff'><circle cx='40' cy='30' r='2'/><circle cx='95' cy='65' r='1.6'/><circle cx='150' cy='25' r='2'/><circle cx='195' cy='95' r='1.6'/><circle cx='20' cy='105' r='1.6'/><circle cx='275' cy='115' r='2'/></g><rect x='0' y='195' width='300' height='105' fill='#e8f6fb'/><rect x='50' y='170' width='12' height='30' fill='#6b4a2b'/><polygon points='20,175 56,80 92,175' fill='#24654e'/><polygon points='32,140 56,95 80,140' fill='#388a6d'/><polygon points='56,62 60,74 72,74 62,81 66,93 56,86 46,93 50,81 40,74 52,74' fill='#ffdf83'/><circle cx='45' cy='150' r='4' fill='#cf4254'/><circle cx='68' cy='128' r='4' fill='#ffdf83'/><ellipse cx='150' cy='255' rx='88' ry='30' fill='#9fd3e6' stroke='#fff' stroke-width='5'/><circle cx='140' cy='232' r='8' fill='#cf4254'/><rect x='134' y='240' width='12' height='22' rx='4' fill='#cf4254'/><path d='M120 268 q20 8 45 0' stroke='#fff' stroke-width='3' fill='none'/><circle cx='243' cy='222' r='28' fill='#fff'/><circle cx='243' cy='180' r='19' fill='#fff'/><rect x='232' y='156' width='22' height='16' fill='#1e3534'/><rect x='226' y='170' width='34' height='5' fill='#1e3534'/><polygon points='243,182 262,186 243,189' fill='#e8892b'/><g fill='#1e3534'><circle cx='237' cy='177' r='2'/><circle cx='249' cy='177' r='2'/><circle cx='243' cy='212' r='2.5'/><circle cx='243' cy='224' r='2.5'/><circle cx='243' cy='236' r='2.5'/></g></svg>`;
+document.head.insertAdjacentHTML('beforeend',`<style>.pimg{background-image:url("data:image/svg+xml,${encodeURIComponent(SVG)}")}</`+`style>`);
+function shuf(){let a;do{a=[0,1,2,3,4,5,6,7,8];for(let i=8;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));return a}
+function pzClick(k,i){const T=S.T[k],ev=window.event;if(T.sel===null){T.sel=i;sfx('click')}else if(T.sel===i){T.sel=null}else{[T.pz[T.sel],T.pz[i]]=[T.pz[i],T.pz[T.sel]];T.sel=null;sfx('click');if(T.pz.every((v,x)=>v===x)){T.pzDone=true;S.say='Tabloul este refăcut! Încă un pas spre lacăt! 🖼️';sfx('ok');if(ev)burst(ev.clientX,ev.clientY)}}render()}
+function pzCard(k){const T=S.T[k];return `<div class="card"><h3 style="margin:0 0 6px;color:var(--g)">🖼️ Tabloul patinoarului</h3><div class="q" style="display:flex;gap:12px;align-items:center"><div class="thumb pimg"></div><span>Tabloul s-a rupt în 9 piese. Atingeți două piese ca să le schimbați locul, până refaceți imaginea.</span></div><div class="pz">${T.pz.map((v,i)=>`<button class="pc pimg ${T.sel===i?'s':''}" style="background-position:${(v%3)*50}% ${Math.floor(v/3)*50}%" onclick="pzClick(${k},${i})"></button>`).join('')}</div></div>`}
+function board(){const r=[0,1,2,3].sort((a,b)=>S.T[a].t-S.T[b].t),M=['🥇','🥈','🥉','🌟'];return `<div class="sans" style="text-align:left;margin:10px auto;max-width:440px"><b>Clasamentul vitezei</b>${r.map((k,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)"><span>${M[i]} ${COL[k]} ${esc(nm(k))}</span><span>${fmt(S.T[k].t)} · ${S.T[k].used?S.T[k].used+(S.T[k].used===1?' indiciu':' indicii'):'fără indicii'}</span></div>`).join('')}<div style="font-size:.85rem;color:var(--mut);margin-top:6px">Nicio echipă nu pierde: toate au deschis cutia împreună!</div></div>`}
+const SAY_OK=['Bravo, echipă! 🌟','Calcul de campioni! ⛸️','Ați descifrat încă o cifră! 🔑','Exact așa! ❄️'];
+function dial(k,d){S.dial[k]=(S.dial[k]+d+10)%10;sfx('click');render()}
+function tryOpen(){if(S.dial.join('')===CODE){S.open=true;clearInterval(tm);sfx('win');snow();render();scrollTo({top:0,behavior:'smooth'})}else{S.shake=1;S.say='Cod greșit! Verificați cifrele dictate de fiecare echipă. 🔑';sfx('bad');render();setTimeout(()=>{S.shake=0;render()},500)}}
+function burst(x,y){const E=['⭐','✨','❄️','🎄','🎁'];for(let i=0;i<12;i++){const e=document.createElement('div');e.textContent=E[i%5];e.style.cssText=`position:fixed;left:${x}px;top:${y}px;z-index:30;pointer-events:none;font-size:20px`;document.body.appendChild(e);const a=Math.random()*6.28,r=60+Math.random()*90;e.animate([{transform:'translate(0,0) scale(.5)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-40}px) rotate(${Math.random()*360}deg) scale(1.2)`,opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>e.remove()}}
+function ambient(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;setInterval(()=>{if(document.hidden)return;const s=document.createElement('div');s.className='snow';s.style.opacity='.5';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(9+Math.random()*6)+'s';s.style.fontSize=(10+Math.random()*10)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),15500)},1100)}
+const dn=k=>S.T[k].done.every(x=>x!==null);
+function render(){
+if(S.view==='home'){
+app.innerHTML=`<div class="card hero"><div class="sans" style="color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:.85rem">CLASA A IV-A · 4 ECHIPE PE ACELAȘI ECRAN</div>
+<h1>Escape room de matematică</h1><div class="sub">Lacătul patinoarului: patru echipe, patru sarcini, un cod</div>
+<p style="font-size:2rem;margin:.4em">⛸️ 🧢 🧣 ⛄</p>
+<p>Fiecare echipă rezolvă aceleași patru tipuri de sarcini, dar cu numere diferite. După cele patru sarcini, fiecare echipă reface tabloul de iarnă (puzzle). Cele patru cifre ale unei echipe formează un număr. Suma cifrelor lui este cifra echipei pentru lacăt. Când toate echipele au cifra lor, rotiți discurile lacătului și deschideți cutia!</p>
+<div class="sans" style="margin:12px 0 6px"><b>Numele echipelor</b></div>
+${[0,1,2,3].map(k=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="font-size:1.4rem">${COL[k]}</span><input type="text" maxlength="24" value="${esc(S.names[k])}" oninput="S.names[${k}]=this.value"></div>`).join('')}
+<p><button class="p" onclick="start()">Intrăm în joc ✨</button></p>
+<p class="sans" style="font-size:.9rem;color:var(--mut)">Regula: dacă rezultatul nu este în tabel, refaceți calculul. Fiecare echipă are 2 indicii.</p></div>`;return}
+const at=S.at,T=S.T[at],all=[0,1,2,3].every(k=>S.T[k].sum);
+let h=`<div class="bar"><div class="top"><span>Clasa a IV-a · cutia cu surpriza</span><span id="clk">⏱️ ${fmt(S.sec)}</span></div>
+<div class="${S.open?'open':''} ${S.shake?'shk':''}"><div class="sh"></div><div class="lock">${[0,1,2,3].map(k=>{const dl=all&&!S.open;return `<div class="slot"><span>${COL[k]}</span>${dl?`<button class="dl" onclick="dial(${k},1)">▲</button>`:''}<b class="${S.T[k].sum&&!dl&&!S.open?'on':''}">${S.open?F(k):dl?S.dial[k]:(S.T[k].sum?'✔':'')}</b>${dl?`<button class="dl" onclick="dial(${k},-1)">▼</button>`:''}</div>`}).join('')}</div></div>
+<div class="rink">${[0,1,2,3].map(k=>{const p=S.T[k].done.filter(x=>x!==null).length+(S.T[k].pzDone?1:0)+(S.T[k].sum?1:0);return `<div class="lane"><i style="left:${(p/6*84).toFixed(1)}%">${COL[k]}⛸️</i><span style="position:absolute;right:2px">🏁</span></div>`}).join('')}</div><div class="say">🖍️ ${esc(S.say)}</div>
+<div class="row" style="margin-top:8px">${[0,1,2,3].map(k=>`<button class="${at===k?'sel':''}" style="padding:6px 10px;font-size:.85rem" onclick="S.at=${k};render()">${COL[k]} ${esc(nm(k))} · ${S.T[k].done.filter(x=>x!==null).length+(S.T[k].pzDone?1:0)}/5${S.T[k].sum?' ✔':''}</button>`).join('')}</div></div>`;
+h+=`<h2 style="color:#ffdf83;margin:14px 4px 0">${COL[at]} ${esc(nm(at))}</h2>`;
+TK[at].forEach((t,i)=>{const d=T.done[i],f=T.fb[i];
+h+=`<div class="card tk"><h3 style="margin:0 0 6px;color:var(--g)"><span class="num">${i+1}</span>${TI[i][0]} ${TI[i][1]}</h3><div class="q">${esc(t.q)}</div>
+<div class="sans" style="font-size:.85rem;color:var(--mut);margin-top:8px">Calculați pe fișa echipei, apoi alegeți rezultatul din tabel.</div>
+<div class="opts">${t.o.map((o,j)=>`<button class="${d===j?'good':(f&&f.j===j?'bad':'')}" ${d!==null?'disabled':''} onclick="pick(${at},${i},${j})">${o[0]}</button>`).join('')}</div>`;
+if(d!==null)h+=`<div class="fb ok">✔ Corect! Cifra voastră este <b>${t.o[d][1]}</b>. Scrieți-o pe fișă.</div>`;
+else{if(f)h+=`<div class="fb bad">✖ Nu e rezultatul corect. Greșeala probabilă: ${esc(f.m)} Ștergeți și încercați din nou!</div>`;
+if(T.hint[i])h+=`<div class="fb hint">🖍️ Indiciul creionului: ${esc(t.h)}</div>`;
+else h+=`<p style="margin:10px 0 0"><button ${T.used>=2?'disabled':''} onclick="hint(${at},${i})">🖍️ Cer un indiciu (${2-T.used} rămase)</button></p>`}
+h+='</div>'});
+if(dn(at)&&!T.pzDone)h+=pzCard(at);
+if(dn(at)&&T.pzDone){const ds=CD[at];
+h+=`<div class="card"><h3 style="margin:0 0 6px;color:var(--g)">🔒 Cifra echipei pentru lacăt</h3><div class="q">Cele patru cifre ale voastre formează numărul <b>${ds.join('')}</b>. Care este suma cifrelor lui? Aceea este cifra echipei pentru lacăt.</div>`;
+if(T.sum)h+=`<div class="fb ok">✔ Corect! ${ds.join(' + ')} = <b>${F(at)}</b>. Dictați cifra <b>${F(at)}</b> când vă cere învățătorul codul!</div>`;
+else h+=`<div class="opts" style="grid-template-columns:repeat(5,1fr)">${[0,1,2,3,4,5,6,7,8,9].map(g=>`<button onclick="sumPick(${at},${g})">${g}</button>`).join('')}</div>${T.sfb?`<div class="fb bad">${T.sfb}</div>`:''}`;
+h+='</div>'}
+if(all&&!S.open)h+=`<div class="card" style="text-align:center"><h3 style="color:var(--g)">Toate echipele au cifra lor!</h3><p>Fiecare echipă dictează cifra ei. Rotiți discurile lacătului cu ▲ ▼ în ordinea ${COL.join(' ')} și apăsați butonul.</p><button class="p" onclick="tryOpen()">🔓 Deschide lacătul</button></div>`;
+if(S.open)h+=`<div class="card hero"><div class="gift">🎁</div><h2 style="color:var(--g);margin:.2em">Lacătul s-a deschis! 🎉</h2><p>Codul: <b style="font-size:1.6rem;letter-spacing:.2em">${CODE.split('').join(' ')}</b></p>${board()}<p>Deschideți cutia cu surpriza clasei!</p><div class="dip">🏆<div class="big">DIPLOMĂ</div>Echipele ${[0,1,2,3].map(k=>`${COL[k]} <b>${esc(nm(k))}</b>`).join(', ')} au rezolvat sarcinile, au adunat cifrele și au deschis împreună Lacătul patinoarului. Felicitări, matematicieni de iarnă!</div><button class="p" onclick="S.view='home';render()">Joc nou ↻</button></div>`;
+h+=`<p class="row"><button onclick="S.teacher=!S.teacher;render()">👩‍🏫 Panou învățător</button><button onclick="S.view='home';clearInterval(tm);render()">← Început</button></p>`;
+if(S.teacher)h+=`<div class="card"><h3 style="margin-top:0;color:var(--g)">Rezolvări · cod final ${CODE.split('').join(' ')}</h3>${[0,1,2,3].map(k=>`<h4 style="margin:12px 0 4px">${COL[k]} ${esc(nm(k))}: numărul ${CD[k].join('')} → suma cifrelor = ${F(k)}</h4><table class="t"><tr><th>Sarcina</th><th>Rezolvarea</th><th>Cifra</th><th>Rezultate greșite</th></tr>${TK[k].map((t,i)=>`<tr><td>${i+1} ${TI[i][0]}</td><td>${esc(t.s)}</td><td><b>${t.d}</b></td><td>${t.o.filter(o=>o[2]).map(o=>`<b>${o[0]}</b>: ${esc(o[2])}`).join('<br>')}</td></tr>`).join('')}</table>`).join('')}<p class="sans" style="font-size:.85rem;color:var(--mut)">Acceptați codul doar împreună cu fișa echipei, pe care este scris rezultatul fiecărei sarcini.</p></div>`;
+app.innerHTML=h}
+let snd=true,ac;
+function tone(f,ty,d,dl,g){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),n=ac.createGain(),t=ac.currentTime+(dl||0);o.type=ty||'sine';o.frequency.setValueAtTime(f,t);n.gain.setValueAtTime(g||.12,t);n.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(n);n.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function sfx(k){const m={click:[[620,'triangle',.08,0]],ok:[[523,'sine',.15,0],[659,'sine',.15,.12],[784,'sine',.25,.24]],bad:[[220,'sawtooth',.2,0],[165,'sawtooth',.25,.15]],win:[[523,'sine',.2,0],[659,'sine',.2,.15],[784,'sine',.2,.3],[1047,'sine',.5,.45]]};(m[k]||[]).forEach(a=>tone(...a))}
+function snow(){for(let i=0;i<70;i++)setTimeout(()=>{const s=document.createElement('div');s.className='snow';s.textContent=['❄','✦','✨','❅','⭐'][i%5];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(3+Math.random()*4)+'s';s.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),7500)},i*60)}
+function toggleSnd(){snd=!snd;document.getElementById('sb').textContent=snd?'🔊 Sunet':'🔇 Sunet';sfx('click')}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+render();ambient();
+</script>
+</body>
+</html>
